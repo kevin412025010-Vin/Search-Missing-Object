@@ -8,10 +8,10 @@ public class Level_Normal extends World {
     private static final int NOMOR_LEVEL = 2;
     private static final int TOTAL_KARTU = 45;
     private static final int JUMLAH_PASANG = 3;      // 3 gambar x 2 kartu = 6 kartu
-    private static final int JUMLAH_RONDE = 5;
-    private static final int NYAWA_AWAL = 4;
+    private static final int JUMLAH_RONDE = 3;
+    private static final int NYAWA_AWAL = 5;
     private static final int POIN_PASANGAN = 10;
-    private static final int DETIK_INTIP = 8;        // lama semua kartu diperlihatkan di awal ronde
+    private static final int DETIK_INTIP = 4;        // lama semua kartu diperlihatkan di awal ronde
     private static final int JEDA_SALAH_MS = 900;    // lama 2 kartu salah terlihat sebelum menutup
     private static final int JEDA_BENAR_MS = 1300;   // jeda setelah semua pasangan ketemu
     private static final int Y_KARTU = 240;
@@ -34,7 +34,8 @@ public class Level_Normal extends World {
     private final Teks teksInfo;
     private final Teks teksPesan;
 
-    public Level_Normal() {
+    public Level_Normal() 
+    {
         super(960, 540, 1);
         aturLatar("Level_Normal.jpg");
 
@@ -51,12 +52,16 @@ public class Level_Normal extends World {
         // permainan dimulai di act(), setelah dialog selesai
     }
 
-    private void aturLatar(String fileLatar) {
+    private void aturLatar(String fileLatar) 
+    {
         GreenfootImage bg;
-        try {
+        try 
+        {
             bg = new GreenfootImage(fileLatar);
             bg.scale(960, 540);
-        } catch (IllegalArgumentException e) {
+        } 
+        catch (IllegalArgumentException e) 
+        {
             bg = new GreenfootImage(960, 540);
             bg.setColor(new Color(25, 35, 30));
             bg.fill();
@@ -65,11 +70,13 @@ public class Level_Normal extends World {
     }
 
     // Posisi X kartu ke-i dari n kartu, dibagi rata di sepanjang area
-    private int posisiX(int i, int n) {
+    private int posisiX(int i, int n) 
+    {
         return AREA_KIRI + (2 * i + 1) * AREA_LEBAR / (2 * n);
     }
 
-    private void mulaiRonde() {
+    private void mulaiRonde() 
+    {
         ronde++;
         removeObjects(getObjects(Kartu.class));
         kartuList.clear();
@@ -83,13 +90,15 @@ public class Level_Normal extends World {
         Collections.shuffle(semua);
 
         List<Integer> isi = new ArrayList<>();
-        for (int i = 0; i < JUMLAH_PASANG; i++) {
+        for (int i = 0; i < JUMLAH_PASANG; i++) 
+        {
             isi.add(semua.get(i));
             isi.add(semua.get(i));
         }
         Collections.shuffle(isi);
 
-        for (int i = 0; i < isi.size(); i++) {
+        for (int i = 0; i < isi.size(); i++) 
+        {
             Kartu k = new Kartu(isi.get(i));   // mulai dalam keadaan terbuka
             kartuList.add(k);
             addObject(k, posisiX(i, isi.size()), Y_KARTU);
@@ -101,11 +110,14 @@ public class Level_Normal extends World {
         teksPesan.setText("Ingat posisi kartunya!  " + DETIK_INTIP);
     }
 
-    public void act() {
+    public void act() 
+    {
         // tunggu dialog selesai dulu, baru permainan dimulai
-        if (belumMulai) {
-            if (getObjects(Dialog.class).isEmpty()) {
-                removeObjects(getObjects(NPC.class));   // hapus baris ini kalau karakter mau tetap terlihat
+        if (belumMulai)
+        {
+            if (getObjects(Dialog.class).isEmpty())
+            {
+                removeObjects(getObjects(NPC.class));
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, 390);
@@ -116,66 +128,92 @@ public class Level_Normal extends World {
 
         long lewat = System.currentTimeMillis() - waktuMulai;
 
-        if (fase == Fase.INTIP) {
+        if (fase == Fase.INTIP) 
+        {
             long sisaMs = DETIK_INTIP * 1000L - lewat;
-            if (sisaMs <= 0) {
+            if (sisaMs <= 0) 
+            {
                 for (Kartu k : kartuList) k.sembunyi();   // semua kartu menutup bersamaan
                 fase = Fase.MAIN;
                 teksPesan.setText("Cocokkan 2 gambar yang sama!");
-            } else {
+            } 
+            else 
+            {
                 int sisaDetik = (int) Math.ceil(sisaMs / 1000.0);
                 teksPesan.setText("Ingat posisi kartunya!  " + sisaDetik);
             }
-        } else if (fase == Fase.MAIN) {
-            if (Greenfoot.mouseClicked(null)) {
+        } 
+        else if (fase == Fase.MAIN) 
+        {
+            if (Greenfoot.mouseClicked(null)) 
+            {
                 MouseInfo mi = Greenfoot.getMouseInfo();
-                if (mi != null) {
+                if (mi != null) 
+                {
                     List<Kartu> kena = getObjectsAt(mi.getX(), mi.getY(), Kartu.class);
                     if (!kena.isEmpty()) klik(kena.get(0));
                 }
             }
-        } else if (fase == Fase.JEDA_SALAH) {
-            if (lewat >= JEDA_SALAH_MS) {
+        } 
+        else if (fase == Fase.JEDA_SALAH) 
+        {
+            if (lewat >= JEDA_SALAH_MS) 
+            {
                 pertama.sembunyi();
                 kedua.sembunyi();
                 pertama = null;
                 kedua = null;
-                if (nyawa <= 0) {
+                if (nyawa <= 0) 
+                {
                     fase = Fase.SELESAI;
-                    teksPesan.setText("Game Over!  Skor: " + LevelBase.skorTotal + "  (klik untuk kembali)");
-                } else {
+                    teksPesan.setText("Game Over!  Skor: " + LevelBase.ambilSkorSaatIni() + "  (klik untuk kembali)");
+                } 
+                else 
+                {
                     fase = Fase.MAIN;
                     teksPesan.setText("Cocokkan 2 gambar yang sama!");
                 }
             }
-        } else if (fase == Fase.JEDA_BENAR) {
-            if (lewat >= JEDA_BENAR_MS) {
-                if (ronde >= JUMLAH_RONDE) {
+        } 
+        else if (fase == Fase.JEDA_BENAR) 
+        {
+            if (lewat >= JEDA_BENAR_MS) 
+            {
+                if (ronde >= JUMLAH_RONDE) 
+                {
                     selesaiLevel();
-                } else {
+                } 
+                else 
+                {
                     mulaiRonde();
                 }
             }
-        } else if (fase == Fase.SELESAI) {
-            if (Greenfoot.mouseClicked(null) || Greenfoot.isKeyDown("space")) {
+        } 
+        else if (fase == Fase.SELESAI) 
+        {
+            if (Greenfoot.mouseClicked(null) || Greenfoot.isKeyDown("space")) 
+            {
                 Greenfoot.setWorld(new Map_Awal(true));
             }
         }
     }
 
-    private void klik(Kartu k) {
+    private void klik(Kartu k) 
+    {
         if (cocok.contains(k) || k == pertama) return;   // abaikan kartu yang sudah terbuka
 
         k.tampil();
 
-        if (pertama == null) {
+        if (pertama == null) 
+        {
             pertama = k;
             return;
         }
 
         kedua = k;
 
-        if (pertama.getId() == kedua.getId()) {
+        if (pertama.getId() == kedua.getId()) 
+        {
             cocok.add(pertama);
             cocok.add(kedua);
             pertama = null;
@@ -184,12 +222,15 @@ public class Level_Normal extends World {
             teksPesan.setText("Cocok!  +" + POIN_PASANGAN);
             perbaruiInfo();
 
-            if (cocok.size() == kartuList.size()) {
+            if (cocok.size() == kartuList.size()) 
+            {
                 teksPesan.setText("Semua pasangan ditemukan!");
                 fase = Fase.JEDA_BENAR;
                 waktuMulai = System.currentTimeMillis();
             }
-        } else {
+        } 
+        else 
+        {
             nyawa--;
             teksPesan.setText("Tidak cocok!  Nyawa tersisa: " + nyawa);
             perbaruiInfo();
@@ -198,16 +239,22 @@ public class Level_Normal extends World {
         }
     }
 
-    private void selesaiLevel() {
-        if (NOMOR_LEVEL > LevelBase.levelSelesai) LevelBase.levelSelesai = NOMOR_LEVEL;
+    private void selesaiLevel() 
+    {
+        if (NOMOR_LEVEL > LevelBase.levelSelesai)
+        {
+            LevelBase.levelSelesai = NOMOR_LEVEL;
+            LevelBase.dialogSelesaiTertunda = NOMOR_LEVEL;   // ucapan narator di peta, sekali per level
+        }
         fase = Fase.SELESAI;
-        teksPesan.setText("Level selesai!  Skor: " + LevelBase.skorTotal + "  (klik untuk kembali ke peta)");
+        teksPesan.setText("Level selesai!  Skor: " + LevelBase.ambilSkorSaatIni() + "  (klik untuk kembali ke peta)");
     }
 
-    private void perbaruiInfo() {
+    private void perbaruiInfo() 
+    {
         teksInfo.setText("Level " + NOMOR_LEVEL
                 + "   |   Ronde " + ronde + "/" + JUMLAH_RONDE
-                + "   |   Skor " + LevelBase.skorTotal
+                + "   |   Skor " + LevelBase.ambilSkorSaatIni()
                 + "   |   Nyawa " + nyawa);
     }
 }

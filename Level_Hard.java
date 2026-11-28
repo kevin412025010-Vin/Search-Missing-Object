@@ -18,7 +18,7 @@ public class Level_Hard extends World {
     private static final int DETIK_INTIP = 4;
 
     private static final int JUMLAH_RONDE = 3;       // tiap ronde = tahap 1 lalu tahap 2
-    private static final int NYAWA_AWAL = 5;         // dipakai bersama untuk kedua tahap
+    private static final int NYAWA_AWAL = 3;         // dipakai bersama untuk kedua tahap
     private static final int POIN = 10;
     private static final int JEDA_JAWAB_MS = 1500;
     private static final int JEDA_SALAH_MS = 900;
@@ -57,12 +57,14 @@ public class Level_Hard extends World {
         teksInfo = new Teks(" ", 22);
         teksPesan = new Teks(" ", 30);
 
+        // dialog hanya tampil sekali per permainan (hapus "if" ini kalau mau tampil terus)
         if (!Map_Awal.dialogDilihat[3])
         {
             Map_Awal.dialogDilihat[3] = true;
             addObject(new NPC("Gondrong"), NPC_X, NPC_Y);
             addObject(new Dialog(Dialog.RUMAH_HARD), 480, 430);
         }
+        // permainan dimulai di act(), setelah dialog selesai
     }
 
     private void aturLatar(String fileLatar)
@@ -82,10 +84,13 @@ public class Level_Hard extends World {
         setBackground(bg);
     }
 
+    // Posisi X kartu ke-i dari n kartu, dibagi rata di sepanjang area
     private int posisiX(int i, int n)
     {
         return AREA_KIRI + (2 * i + 1) * AREA_LEBAR / (2 * n);
     }
+
+    // ===== Alur ronde =====
 
     private void mulaiRonde()
     {
@@ -112,6 +117,8 @@ public class Level_Hard extends World {
         return semua;
     }
 
+    // ----- Tahap 1: cari kartu yang hilang -----
+
     private void mulaiTahapA()
     {
         namaTahap = "Cari Kartu";
@@ -136,6 +143,7 @@ public class Level_Hard extends World {
         kartuHilang = kartuList.get(Greenfoot.getRandomNumber(kartuList.size()));
         kartuHilang.sembunyi();
 
+        // 1 jawaban benar + pengecoh dari kartu yang tidak ada di layar
         List<Integer> opsi = new ArrayList<>();
         opsi.add(kartuHilang.getId());
 
@@ -176,6 +184,8 @@ public class Level_Hard extends World {
         fase = Fase.JEDA_JAWAB;
         waktuMulai = System.currentTimeMillis();
     }
+
+    // ----- Tahap 2: cocokkan pasangan -----
 
     private void mulaiTahapB()
     {
@@ -362,7 +372,11 @@ public class Level_Hard extends World {
 
     private void selesaiLevel()
     {
-        if (NOMOR_LEVEL > LevelBase.levelSelesai) LevelBase.levelSelesai = NOMOR_LEVEL;
+        if (NOMOR_LEVEL > LevelBase.levelSelesai)
+        {
+            LevelBase.levelSelesai = NOMOR_LEVEL;
+            LevelBase.dialogSelesaiTertunda = NOMOR_LEVEL;   // ucapan narator di peta, sekali per level
+        }
         LevelBase.catatSkorAkhir();   // skor masuk papan peringkat setelah Level Hard selesai
         fase = Fase.SELESAI;
         teksPesan.setText("Selamat! Semua level selesai. Skor akhir: " + LevelBase.ambilSkorSaatIni()

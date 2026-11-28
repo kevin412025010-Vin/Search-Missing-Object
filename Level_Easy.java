@@ -15,7 +15,7 @@ public class Level_Easy extends LevelBase
      */
     public Level_Easy()
     {    
-        super(1, 4, 10, 5, 5, "Level_Easy.jpg", 230, 410);
+        super(1, 4, 10, 4, 5, "Level_Easy.jpg", 230, 410);
         
         if (!Map_Awal.dialogDilihat[1]) 
         {

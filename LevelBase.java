@@ -9,7 +9,7 @@ public abstract class LevelBase extends World {
     private static final int TOTAL_KARTU = 45;
     private static final int AREA_KIRI = 80;      // batas kiri area penempatan kartu
     private static final int AREA_LEBAR = 800;    // lebar area, kartu dibagi rata di sini
-    private static final int NYAWA_AWAL = 3;
+    private static final int NYAWA_AWAL = 5;
     private static final int POIN_BENAR = 10;
     private static final int JEDA_FEEDBACK_MS = 1800;
     private static final int NPC_X = 190;         // posisi karakter saat dialog
@@ -17,6 +17,7 @@ public abstract class LevelBase extends World {
 
     protected static int skorTotal = 0;
     public static int levelSelesai = 0;
+    public static int dialogSelesaiTertunda = 0;  // nomor level yang baru pertama kali selesai (0 = tidak ada)
 
     // ===== Papan skor terbaik (peringkat 1 sampai 3) =====
     public static final int JUMLAH_REKOR = 3;
@@ -78,6 +79,9 @@ public abstract class LevelBase extends World {
         return "Level selesai!";
     }
 
+    // ===== Skor dan papan peringkat =====
+
+    // Memulai permainan baru: skor kembali 0 dan belum tercatat di papan
     public static void mulaiRunBaru()
     {
         skorTotal = 0;
@@ -101,6 +105,7 @@ public abstract class LevelBase extends World {
     {
         muatRekor();
 
+        // kalau skor permainan ini sudah pernah dicatat (main Hard lagi), ganti dengan yang terbaru
         if (skorTercatat >= 0) rekor.remove(Integer.valueOf(skorTercatat));
         rekor.add(skorTotal);
         Collections.sort(rekor, Collections.reverseOrder());
@@ -109,7 +114,8 @@ public abstract class LevelBase extends World {
         skorTercatat = skorTotal;
         simpanRekor();
     }
-    
+
+    // Mengosongkan papan skor terbaik (dan file-nya)
     public static void hapusRekor()
     {
         muatRekor();
@@ -118,6 +124,7 @@ public abstract class LevelBase extends World {
         simpanRekor();
     }
 
+    // Daftar peringkat dari tertinggi ke terendah (maksimal 3 angka)
     public static List<Integer> ambilRekor()
     {
         muatRekor();
@@ -315,7 +322,11 @@ public abstract class LevelBase extends World {
         } 
         else if (ronde >= jumlahRonde) 
         {
-            if (nomorLevel > levelSelesai) levelSelesai = nomorLevel;
+            if (nomorLevel > levelSelesai)
+            {
+                levelSelesai = nomorLevel;
+                dialogSelesaiTertunda = nomorLevel;   // ucapan narator di peta, sekali per level
+            }
             fase = Fase.SELESAI;
             teksPesan.setText(pesanSelesai() + "  (klik untuk kembali ke peta)");
         } 

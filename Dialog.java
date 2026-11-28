@@ -4,34 +4,63 @@ import java.util.*;
 public class Dialog extends Actor
 {
     // ===== CERITA PEMBUKA: format {pembicara, kalimat} =====
-    public static final String[][] PEMBUKA = {
+    public static final String[][] PEMBUKA = 
+    {
         {"Narator", "Hehehe... selamat datang di Gua Kristal! Kamu datang untuk mencari kartu-kartu yang hilang, bukan?"},
         {"Narator", "Di dalam gua ini terdapat tiga rumah yang masing - masing memiliki tantangan yang berbeda. Mulai dari yang mudah hingga yang paling sulit. Apakah kamu berani mencobanya?"},
-        {"Kamu",    "..."},
-        {"Narator", "..."},
-        {"Kamu",    "..."},
-        {"Narator", "Kalau begitu, bersiaplah! Masuki rumah pertama dan buktikan seberapa kuat ingatanmu!"}
+        {"Kamu",    "Bentar... ini suara narator, ya? Kok tiba-tiba ada teks muncul di layar?"},
+        {"Narator", "Hei, jangan merusak suasana dramatisnya dong! Ikuti saja skripnya."},
+        {"Kamu",    "Iya, iya, maaf. Lanjutin deh monolognya."},
+        {"Narator", "Ekhem. Kalau begitu, bersiaplah! Masuki rumah pertama dan buktikan seberapa kuat ingatanmu!"}
     };
 
     // ===== DIALOG RUMAH 1: Tuytuy (Level Easy) =====
-    public static final String[][] RUMAH_EASY = {
+    public static final String[][] RUMAH_EASY = 
+    {
         {"Tuytuy", "Wih, ada pengunjung! Selamat datang di rumahku. Tenang saja, tantanganku masih mudah kok!"},
         {"Tuytuy", "Perhatikan baik-baik semua kartu yang terbuka. Ingat posisi dan gambarnya, karena sebentar lagi semua kartu akan tertutup!"},
         {"Tuytuy", "Sekarang waktunya mencari kartu sesuai gambar yang diminta. Jangan sampai salah pilih, ya! Hehehe!"}
     };
 
     // ===== DIALOG RUMAH 2: Kunkun (Level Normal) =====
-    public static final String[][] RUMAH_NORMAL = {
+    public static final String[][] RUMAH_NORMAL = 
+    {
         {"Kunkun", "Hihihihi... akhirnya kamu sampai juga di rumahku. Tantangan kali ini sedikit lebih sulit, lho!"},
         {"Kunkun", "Di sini kamu harus membuka dua kartu sekaligus dan menemukan pasangan gambar yang sama. Perhatikan setiap kartu baik-baik!"},
         {"Kunkun", "Jangan menyerah sebelum semua pasangan ditemukan. Aku akan menunggumu sampai berhasil! Hihihihi!"}
     };
 
     // ===== DIALOG RUMAH 3: Gondrong (Level Hard) =====
-    public static final String[][] RUMAH_HARD = {
+    public static final String[][] RUMAH_HARD = 
+    {
         {"Gondrong", "GRRR... jadi kamu berhasil melewati dua rumah sebelumnya. Sekarang saatnya menghadapi tantangan terakhir!"},
         {"Gondrong", "Di goa ini, kamu harus menggunakan seluruh kemampuanmu. Ingat posisi kartu dan temukan setiap pasangan gambar yang sama!"},
         {"Gondrong", "Tantangan ini tidak akan mudah! Buktikan bahwa ingatanmu benar-benar kuat dan selesaikan semua kartu yang ada!"}
+    };
+    
+        // ===== UCAPAN SELESAI LEVEL =====
+    public static final String[][] SELESAI_EASY = 
+    {
+        {"Narator", "Selamat! Kamu berhasil menyelesaikan tantangan Tuytuy. Ingatanmu lumayan juga, ya!"},
+        {"Kamu",    "Makasih... eh, tunggu. Narator, kok tadi di dalam rumah aku nggak bisa ngomong, ya? Cuma Tuytuy yang ngomong terus dari tadi."},
+        {"Narator", "Hehehe... itu bukan salahku, kok. Di skrip, jatah dialogmu cuma ada di luar rumah."},
+        {"Kamu",    "Hah? Serius? Jadi dari tadi aku cuma bengong di dalam?"},
+        {"Narator", "Anggap saja kamu sedang fokus mengingat kartu. Sudahlah, lanjut ke rumah berikutnya di sebelah kanan!"}
+    };
+
+    public static final String[][] SELESAI_NORMAL = 
+    {
+        {"Narator", "Luar biasa! Kunkun pun berhasil kamu selesaikan. Selamat, ya!"},
+        {"Kamu",    "Lagi-lagi aku nggak dikasih kesempatan ngomong di dalam. Kunkun ketawa terus pula, hihihi."},
+        {"Narator", "Sabar, sabar. Masih ada satu goa terakhir, dan itu yang paling sulit, lho!"},
+        {"Kamu",    "Siap! Kali ini aku nggak bakal bengong."}
+    };
+
+    public static final String[][] SELESAI_HARD = 
+    {
+        {"Narator", "Selamat! Kamu berhasil menaklukkan semua tantangan di Gua Kristal. Ingatanmu benar-benar luar biasa!"},
+        {"Kamu",    "Akhirnya selesai juga! Tapi... di goa tadi pun aku tetap nggak boleh ngomong sama sekali, ya?"},
+        {"Narator", "Hehehe... anggap saja itu misteri gua. Skormu sudah tercatat di papan skor terbaik. Terima kasih sudah bermain!"}
     };
 
     private static final int LEBAR = 860;
