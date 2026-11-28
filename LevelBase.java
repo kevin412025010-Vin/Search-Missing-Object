@@ -12,8 +12,8 @@ public abstract class LevelBase extends World {
     private static final int NYAWA_AWAL = 5;
     private static final int POIN_BENAR = 10;
     private static final int JEDA_FEEDBACK_MS = 1800;
-    private static final int NPC_X = 190;         // posisi karakter saat dialog
-    private static final int NPC_Y = 215;
+    private static final int NPC_X = 810;
+    private static final int NPC_Y = 245;
 
     protected static int skorTotal = 0;
     public static int levelSelesai = 0;

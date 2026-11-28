@@ -17,8 +17,8 @@ public class Level_Normal extends World {
     private static final int Y_KARTU = 240;
     private static final int AREA_KIRI = 80;
     private static final int AREA_LEBAR = 800;
-    private static final int NPC_X = 190;            // posisi karakter saat dialog
-    private static final int NPC_Y = 215;
+    private static final int NPC_X = 810;           // posisi saat dialog
+    private static final int NPC_Y = 245;
 
     private int ronde = 0;
     private int nyawa = NYAWA_AWAL;

@@ -144,6 +144,7 @@ public class Dialog extends Actor
                 {
                     keluar = true;
                     mulaiKeluar = sekarang;
+                    for (NPC n : getWorld().getObjects(NPC.class)) n.mulaiTutup();
                 }
             }
         }
