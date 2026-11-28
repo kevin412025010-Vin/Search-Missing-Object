@@ -18,6 +18,11 @@ public class PapanSkor extends Actor
             baris.add(teksBertepi((i + 1) + ".  " + nilai, 20, WARNA_ISI));
         }
 
+        // jarak kosong, lalu skor permainan yang sedang berjalan
+        baris.add(new GreenfootImage(1, 10));
+        baris.add(teksBertepi("Skor Saat Ini", 22, WARNA_JUDUL));
+        baris.add(teksBertepi(String.valueOf(LevelBase.ambilSkorSaatIni()), 20, WARNA_ISI));
+
         int lebar = 0;
         int tinggi = 0;
         for (GreenfootImage b : baris)
@@ -26,7 +31,6 @@ public class PapanSkor extends Actor
             tinggi += b.getHeight();
         }
 
-        // semua baris rata kanan, latar sepenuhnya transparan
         GreenfootImage img = new GreenfootImage(lebar, tinggi);
         int y = 0;
         for (GreenfootImage b : baris)
@@ -37,7 +41,6 @@ public class PapanSkor extends Actor
         setImage(img);
     }
 
-    // Teks dengan garis tepi gelap tipis, supaya terbaca tanpa kotak latar
     private GreenfootImage teksBertepi(String isi, int ukuran, Color warna)
     {
         GreenfootImage depan = new GreenfootImage(isi, ukuran, warna, new Color(0, 0, 0, 0));

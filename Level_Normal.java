@@ -8,10 +8,10 @@ public class Level_Normal extends World {
     private static final int NOMOR_LEVEL = 2;
     private static final int TOTAL_KARTU = 45;
     private static final int JUMLAH_PASANG = 3;      // 3 gambar x 2 kartu = 6 kartu
-    private static final int JUMLAH_RONDE = 3;
-    private static final int NYAWA_AWAL = 8;
+    private static final int JUMLAH_RONDE = 5;
+    private static final int NYAWA_AWAL = 4;
     private static final int POIN_PASANGAN = 10;
-    private static final int DETIK_INTIP = 4;        // lama semua kartu diperlihatkan di awal ronde
+    private static final int DETIK_INTIP = 8;        // lama semua kartu diperlihatkan di awal ronde
     private static final int JEDA_SALAH_MS = 900;    // lama 2 kartu salah terlihat sebelum menutup
     private static final int JEDA_BENAR_MS = 1300;   // jeda setelah semua pasangan ketemu
     private static final int Y_KARTU = 240;

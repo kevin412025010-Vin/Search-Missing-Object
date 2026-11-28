@@ -4,4 +4,6 @@ comment1.params=isi\ ukuran
 comment1.target=Teks(java.lang.String,\ int)
 comment2.params=baru
 comment2.target=void\ setText(java.lang.String)
-numComments=3
+comment3.params=teks
+comment3.target=greenfoot.GreenfootImage\ buatGambar(java.lang.String)
+numComments=4

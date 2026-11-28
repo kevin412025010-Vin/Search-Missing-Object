@@ -78,22 +78,29 @@ public abstract class LevelBase extends World {
         return "Level selesai!";
     }
 
-    // ===== Skor dan papan peringkat =====
-
-    // Memulai permainan baru: skor kembali 0 dan belum tercatat di papan
     public static void mulaiRunBaru()
     {
         skorTotal = 0;
         skorTercatat = -1;
     }
 
-    // Menambah skor dan memperbarui papan peringkat
+    // Menambah skor berjalan (belum masuk papan peringkat)
     public static void tambahSkor(int poin)
     {
-        muatRekor();
         skorTotal += poin;
+    }
 
-        // buang entri lama milik permainan ini, lalu masukkan skor terbaru
+    // Skor permainan yang sedang berjalan
+    public static int ambilSkorSaatIni()
+    {
+        return skorTotal;
+    }
+
+    // Dipanggil saat Level Hard selesai: skor permainan ini masuk papan peringkat
+    public static void catatSkorAkhir()
+    {
+        muatRekor();
+
         if (skorTercatat >= 0) rekor.remove(Integer.valueOf(skorTercatat));
         rekor.add(skorTotal);
         Collections.sort(rekor, Collections.reverseOrder());
@@ -102,8 +109,15 @@ public abstract class LevelBase extends World {
         skorTercatat = skorTotal;
         simpanRekor();
     }
+    
+    public static void hapusRekor()
+    {
+        muatRekor();
+        rekor.clear();
+        skorTercatat = -1;
+        simpanRekor();
+    }
 
-    // Daftar peringkat dari tertinggi ke terendah (maksimal 3 angka)
     public static List<Integer> ambilRekor()
     {
         muatRekor();
