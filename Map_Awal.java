@@ -35,7 +35,9 @@ public class Map_Awal extends World
         GreenfootImage bg = new GreenfootImage("Lahan.jpg");
         bg.scale(960, 540);
         setBackground(bg);
-
+        
+        Suara.putarMusik("SoundGameplay.mp3");
+        
         // urutan pertama = digambar paling atas
         setPaintOrder(Dialog.class, PanelKontrol.class, Player.class, Rumah.class);
 

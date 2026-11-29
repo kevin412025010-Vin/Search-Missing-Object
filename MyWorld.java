@@ -9,7 +9,6 @@ public class MyWorld extends World
      */
     public MyWorld()
     {    
-        // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(960, 540, 1);
 
         GreenfootImage bg = new GreenfootImage("Hutan.jpeg");
@@ -20,6 +19,8 @@ public class MyWorld extends World
         bg.drawImage(judul, (960 - judul.getWidth()) / 2, 2);
         
         setBackground(bg);
+
+        Suara.putarMusik("SoundStart.mp3");
 
         int tengah = getWidth() / 2;
         

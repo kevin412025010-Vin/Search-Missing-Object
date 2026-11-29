@@ -1,0 +1,11 @@
+#BlueJ class context
+comment0.target=Suara
+comment1.params=file
+comment1.target=void\ putarMusik(java.lang.String)
+comment2.params=
+comment2.target=void\ hentikanMusik()
+comment3.params=file
+comment3.target=void\ efek(java.lang.String)
+comment4.params=file
+comment4.target=void\ efekKetik(java.lang.String)
+numComments=5

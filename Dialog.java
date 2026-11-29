@@ -37,8 +37,8 @@ public class Dialog extends Actor
         {"Gondrong", "Di goa ini, kamu harus menggunakan seluruh kemampuanmu. Ingat posisi kartu dan temukan setiap pasangan gambar yang sama!"},
         {"Gondrong", "Tantangan ini tidak akan mudah! Buktikan bahwa ingatanmu benar-benar kuat dan selesaikan semua kartu yang ada!"}
     };
-    
-        // ===== UCAPAN SELESAI LEVEL =====
+
+    // ===== UCAPAN SELESAI LEVEL =====
     public static final String[][] SELESAI_EASY = 
     {
         {"Narator", "Selamat! Kamu berhasil menyelesaikan tantangan Tuytuy. Ingatanmu lumayan juga, ya!"},
@@ -71,6 +71,7 @@ public class Dialog extends Actor
     private static final int MS_PER_HURUF = 28;      // makin kecil makin cepat mengetik
     private static final int FADE_MS = 250;          // lama efek muncul dan hilang
     private static final int JEDA_AWAL_MS = 300;     // klik dalam 0,3 detik pertama diabaikan
+    private static final int SUARA_SETIAP = 2;       // (BARU) bunyi tiap berapa huruf (1 = tiap huruf)
 
     private final String[][] isiCerita;
     private final String tujuanLevel;                // null = kembali ke peta, atau "easy" / "normal" / "hard"
@@ -79,6 +80,8 @@ public class Dialog extends Actor
     private int totalHuruf = 0;
     private int hurufTampil = 0;
     private long mulaiKetik;
+    private String teksPenuh = "";                   // (BARU) seluruh kalimat, urutan huruf sama dengan hurufTampil
+    private int hurufBerbunyi = 0;                   // (BARU) huruf yang sudah diperiksa untuk suara ketik
 
     private final long waktuMulai = System.currentTimeMillis();
     private boolean keluar = false;
@@ -124,6 +127,18 @@ public class Dialog extends Actor
             alpha = (int) Math.min(255L, 255L * (sekarang - waktuMulai) / FADE_MS);
             hurufTampil = Math.min(totalHuruf, (int) ((sekarang - mulaiKetik) / MS_PER_HURUF));
 
+            // (BARU) suara ketik: bunyi tiap beberapa huruf (spasi tidak berbunyi)
+            if (hurufTampil > hurufBerbunyi)
+            {
+                boolean bunyi = false;
+                for (int i = hurufBerbunyi; i < hurufTampil; i++)
+                {
+                    if (teksPenuh.charAt(i) != ' ' && i % SUARA_SETIAP == 0) bunyi = true;
+                }
+                hurufBerbunyi = hurufTampil;
+                if (bunyi) Suara.efekKetik(fileKetik());
+            }
+
             String tombol = Greenfoot.getKey();
             boolean lanjut = Greenfoot.mouseClicked(null)
                              || "space".equals(tombol) || "enter".equals(tombol);
@@ -135,6 +150,7 @@ public class Dialog extends Actor
                     // kalimat masih mengetik: tampilkan seluruhnya
                     mulaiKetik = sekarang - (long) totalHuruf * MS_PER_HURUF;
                     hurufTampil = totalHuruf;
+                    hurufBerbunyi = totalHuruf;   // (BARU) jangan membunyikan semua huruf sekaligus
                 }
                 else if (indeks + 1 < isiCerita.length)
                 {
@@ -186,8 +202,25 @@ public class Dialog extends Actor
         teksBaris = bungkus(isiCerita[i][1]);
         totalHuruf = 0;
         for (String b : teksBaris) totalHuruf += b.length();
+        teksPenuh = String.join("", teksBaris);   // (BARU)
+        hurufBerbunyi = 0;                        // (BARU)
         hurufTampil = 0;
         mulaiKetik = System.currentTimeMillis();
+    }
+
+    // (BARU) File suara ketik sesuai pembicara. Ganti nama file kalau tiap karakter punya suara sendiri.
+    private String fileKetik()
+    {
+        String pembicara = isiCerita[indeks][0];
+
+        // contoh suara berbeda per karakter (hapus tanda // kalau filenya sudah ada):
+        // if (pembicara.equals("Narator"))  return "ketik_narator.wav";
+        // if (pembicara.equals("Kamu"))     return "ketik_kamu.wav";
+        // if (pembicara.equals("Tuytuy"))   return "ketik_tuytuy.wav";
+        // if (pembicara.equals("Kunkun"))   return "ketik_kunkun.wav";
+        // if (pembicara.equals("Gondrong")) return "ketik_gondrong.wav";
+
+        return "ketik.wav";
     }
 
     private void gambar(int alpha, boolean kedip)
