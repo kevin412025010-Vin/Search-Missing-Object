@@ -17,7 +17,7 @@ public class Level_Normal extends World {
     private static final int Y_KARTU = 240;
     private static final int AREA_KIRI = 80;
     private static final int AREA_LEBAR = 800;
-    private static final int NPC_X = 810;           // posisi saat dialog
+    private static final int NPC_X = 810;            // posisi saat dialog
     private static final int NPC_Y = 245;
 
     private int ronde = 0;
@@ -48,6 +48,7 @@ public class Level_Normal extends World {
             Map_Awal.dialogDilihat[2] = true;
             addObject(new NPC("Kunkun"), NPC_X, NPC_Y);
             addObject(new Dialog(Dialog.RUMAH_NORMAL), 480, 430);
+            setPaintOrder(Dialog.class, NPC.class);   // kotak dialog menimpa NPC
         }
         // permainan dimulai di act(), setelah dialog selesai
     }
@@ -117,7 +118,7 @@ public class Level_Normal extends World {
         {
             if (getObjects(Dialog.class).isEmpty())
             {
-                removeObjects(getObjects(NPC.class));
+                removeObjects(getObjects(NPC.class));   // cadangan, NPC biasanya sudah hilang sendiri
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, 390);
@@ -167,6 +168,7 @@ public class Level_Normal extends World {
                 {
                     fase = Fase.SELESAI;
                     teksPesan.setText("Game Over!  Skor: " + LevelBase.ambilSkorSaatIni() + "  (klik untuk kembali)");
+                    LevelBase.buangSkorLevel();   // skor level yang gagal dibuang
                 } 
                 else 
                 {
@@ -241,6 +243,7 @@ public class Level_Normal extends World {
 
     private void selesaiLevel() 
     {
+        LevelBase.kunciSkorLevel();   // skor level masuk ke Skor Saat Ini
         if (NOMOR_LEVEL > LevelBase.levelSelesai)
         {
             LevelBase.levelSelesai = NOMOR_LEVEL;

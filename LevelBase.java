@@ -15,7 +15,8 @@ public abstract class LevelBase extends World {
     private static final int NPC_X = 810;
     private static final int NPC_Y = 245;
 
-    protected static int skorTotal = 0;
+    protected static int skorTotal = 0;           // skor level-level yang sudah selesai
+    private static int skorLevel = 0;             // skor sementara level yang sedang dimainkan
     public static int levelSelesai = 0;
     public static int dialogSelesaiTertunda = 0;  // nomor level yang baru pertama kali selesai (0 = tidak ada)
 
@@ -85,19 +86,33 @@ public abstract class LevelBase extends World {
     public static void mulaiRunBaru()
     {
         skorTotal = 0;
+        skorLevel = 0;
         skorTercatat = -1;
     }
 
-    // Menambah skor berjalan (belum masuk papan peringkat)
+    // Menambah skor sementara level ini (belum masuk Skor Saat Ini di peta)
     public static void tambahSkor(int poin)
     {
-        skorTotal += poin;
+        skorLevel += poin;
     }
 
-    // Skor permainan yang sedang berjalan
+    // Skor yang tampil: total level yang sudah selesai + skor level yang sedang berjalan
     public static int ambilSkorSaatIni()
     {
-        return skorTotal;
+        return skorTotal + skorLevel;
+    }
+
+    // Dipanggil saat level selesai: skor level masuk ke Skor Saat Ini
+    public static void kunciSkorLevel()
+    {
+        skorTotal += skorLevel;
+        skorLevel = 0;
+    }
+
+    // Dipanggil saat Game Over: skor level yang gagal dibuang
+    public static void buangSkorLevel()
+    {
+        skorLevel = 0;
     }
 
     // Dipanggil saat Level Hard selesai: skor permainan ini masuk papan peringkat
@@ -218,6 +233,7 @@ public abstract class LevelBase extends World {
     {
         addObject(new NPC(fileNpc), NPC_X, NPC_Y);
         addObject(new Dialog(cerita), 480, 430);
+        setPaintOrder(Dialog.class, NPC.class);   // kotak dialog menimpa NPC
     }
 
     public void act() 
@@ -227,7 +243,7 @@ public abstract class LevelBase extends World {
         {
             if (getObjects(Dialog.class).isEmpty())
             {
-                removeObjects(getObjects(NPC.class));   // hapus baris ini kalau karakter mau tetap terlihat
+                removeObjects(getObjects(NPC.class));   // cadangan, NPC biasanya sudah hilang sendiri
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, (yKartu + yPilihan) / 2);
@@ -318,10 +334,12 @@ public abstract class LevelBase extends World {
         if (nyawa <= 0) {
             gameOver = true;
             fase = Fase.SELESAI;
-            teksPesan.setText("Game Over!  Skor: " + skorTotal + "  (klik untuk kembali)");
+            teksPesan.setText("Game Over!  Skor: " + ambilSkorSaatIni() + "  (klik untuk kembali)");
+            buangSkorLevel();   // skor level yang gagal dibuang
         } 
         else if (ronde >= jumlahRonde) 
         {
+            kunciSkorLevel();   // skor level masuk ke Skor Saat Ini
             if (nomorLevel > levelSelesai)
             {
                 levelSelesai = nomorLevel;
@@ -352,7 +370,7 @@ public abstract class LevelBase extends World {
     {
         teksInfo.setText("Level " + nomorLevel
                 + "   |   Ronde " + ronde + "/" + jumlahRonde
-                + "   |   Skor " + skorTotal
+                + "   |   Skor " + ambilSkorSaatIni()
                 + "   |   Nyawa " + nyawa);
     }
 }

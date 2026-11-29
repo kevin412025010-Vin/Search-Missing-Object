@@ -63,6 +63,7 @@ public class Level_Hard extends World {
             Map_Awal.dialogDilihat[3] = true;
             addObject(new NPC("Gondrong"), NPC_X, NPC_Y);
             addObject(new Dialog(Dialog.RUMAH_HARD), 480, 430);
+            setPaintOrder(Dialog.class, NPC.class);   // kotak dialog menimpa NPC
         }
         // permainan dimulai di act(), setelah dialog selesai
     }
@@ -262,7 +263,7 @@ public class Level_Hard extends World {
         {
             if (getObjects(Dialog.class).isEmpty())
             {
-                removeObjects(getObjects(NPC.class));   // hapus baris ini kalau karakter mau tetap terlihat
+                removeObjects(getObjects(NPC.class));   // cadangan, NPC biasanya sudah hilang sendiri
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, Y_PESAN);
@@ -368,10 +369,12 @@ public class Level_Hard extends World {
     {
         fase = Fase.SELESAI;
         teksPesan.setText("Game Over!  Skor: " + LevelBase.ambilSkorSaatIni() + "  (klik untuk kembali)");
+        LevelBase.buangSkorLevel();   // skor level yang gagal dibuang
     }
 
     private void selesaiLevel()
     {
+        LevelBase.kunciSkorLevel();   // harus sebelum catatSkorAkhir()
         if (NOMOR_LEVEL > LevelBase.levelSelesai)
         {
             LevelBase.levelSelesai = NOMOR_LEVEL;

@@ -127,17 +127,9 @@ public class Dialog extends Actor
             alpha = (int) Math.min(255L, 255L * (sekarang - waktuMulai) / FADE_MS);
             hurufTampil = Math.min(totalHuruf, (int) ((sekarang - mulaiKetik) / MS_PER_HURUF));
 
-            // (BARU) suara ketik: bunyi tiap beberapa huruf (spasi tidak berbunyi)
-            if (hurufTampil > hurufBerbunyi)
-            {
-                boolean bunyi = false;
-                for (int i = hurufBerbunyi; i < hurufTampil; i++)
-                {
-                    if (teksPenuh.charAt(i) != ' ' && i % SUARA_SETIAP == 0) bunyi = true;
-                }
-                hurufBerbunyi = hurufTampil;
-                if (bunyi) Suara.efekKetik(fileKetik());
-            }
+            // suara dialog berbunyi selama teks sedang mengetik
+            if (hurufTampil < totalHuruf) Suara.mulaiBicara(fileKetik());
+            else Suara.berhentiBicara();
 
             String tombol = Greenfoot.getKey();
             boolean lanjut = Greenfoot.mouseClicked(null)
@@ -150,7 +142,8 @@ public class Dialog extends Actor
                     // kalimat masih mengetik: tampilkan seluruhnya
                     mulaiKetik = sekarang - (long) totalHuruf * MS_PER_HURUF;
                     hurufTampil = totalHuruf;
-                    hurufBerbunyi = totalHuruf;   // (BARU) jangan membunyikan semua huruf sekaligus
+                    hurufBerbunyi = totalHuruf;   
+                    Suara.berhentiBicara(); 
                 }
                 else if (indeks + 1 < isiCerita.length)
                 {
@@ -177,6 +170,7 @@ public class Dialog extends Actor
     // dipanggil setelah dialog selesai memudar
     private void selesai()
     {
+        Suara.berhentiBicara(); 
         if (tujuanLevel == null)
         {
             Map_Awal.tutorialAktif = false;   // karakter boleh jalan lagi
@@ -208,7 +202,6 @@ public class Dialog extends Actor
         mulaiKetik = System.currentTimeMillis();
     }
 
-    // (BARU) File suara ketik sesuai pembicara. Ganti nama file kalau tiap karakter punya suara sendiri.
     private String fileKetik()
     {
         String pembicara = isiCerita[indeks][0];
@@ -220,7 +213,7 @@ public class Dialog extends Actor
         // if (pembicara.equals("Kunkun"))   return "ketik_kunkun.wav";
         // if (pembicara.equals("Gondrong")) return "ketik_gondrong.wav";
 
-        return "ketik.wav";
+        return "SoundDialog.wav";
     }
 
     private void gambar(int alpha, boolean kedip)
