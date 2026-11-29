@@ -39,7 +39,7 @@ public class Map_Awal extends World
         Suara.putarMusik("SoundGameplay.mp3");
         
         // urutan pertama = digambar paling atas
-        setPaintOrder(Dialog.class, PanelKontrol.class, Player.class, Rumah.class);
+        setPaintOrder(Dialog.class, PanelPengaturan.class, PanelKontrol.class, Player.class, Rumah.class);
 
         addObject(new Rumah("Rumah_Easy.png", "easy", 210), 487, 170);
         addObject(new Rumah("Rumah_Normal.png", "normal", 190), 782, 165);
@@ -49,6 +49,7 @@ public class Map_Awal extends World
         Player p = new Player();
         addObject(p, SPAWN_X[tahap], SPAWN_Y[tahap]);
         p.setArah(ARAH[tahap]);
+        addObject(new PanelPengaturan("peta"), 45, 45);
 
         tutorialAktif = !dariLevel;
         if (tutorialAktif)
@@ -81,8 +82,7 @@ public class Map_Awal extends World
         addObject(new Dialog(cerita), 480, 430);
     }
 
-    // OPSIONAL, untuk mengetes: tahan SHIFT + DELETE untuk mengosongkan papan skor terbaik.
-    // Hapus method ini sebelum game diberikan ke orang lain.
+    // SHIFT + DELETE untuk mengosongkan papan skor terbaik.
     public void act()
     {
         if (Greenfoot.isKeyDown("shift") && Greenfoot.isKeyDown("delete"))

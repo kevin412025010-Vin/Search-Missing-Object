@@ -247,10 +247,15 @@ public abstract class LevelBase extends World {
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, (yKartu + yPilihan) / 2);
+                addObject(new PanelPengaturan("level"), 45, 45);   // PAUSE
+                setPaintOrder(PanelPengaturan.class);              // PAUSE: panel selalu di atas
                 mulaiRonde();
             }
             return;
         }
+
+        if (PanelPengaturan.terbuka) return;                // PAUSE: game dijeda
+        waktuMulai += PanelPengaturan.ambilJeda();          // PAUSE: timer tidak ikut berjalan
 
         long lewat = System.currentTimeMillis() - waktuMulai;
 
@@ -308,6 +313,7 @@ public abstract class LevelBase extends World {
 
     public void jawab(int idDipilih) 
     {
+        if (PanelPengaturan.terbuka) return;   // PAUSE: abaikan klik kartu saat dijeda
         if (fase != Fase.MENJAWAB) return;
 
         removeObjects(getObjects(PilihanKartu.class));

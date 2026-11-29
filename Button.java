@@ -109,7 +109,7 @@ public class Button extends Actor
             }
         }
 
-        if (Greenfoot.mouseClicked(this))
+        if (Greenfoot.mouseClicked(this) && !PanelPengaturan.terbuka)
         {
             if (jenis.equals("start"))
             {
@@ -117,7 +117,7 @@ public class Button extends Actor
             }
             else if (jenis.equals("setting"))
             {
-                // nanti diisi
+                getWorld().addObject(new PanelPengaturan("menu"), 480, 270);
             }
             else if (jenis.equals("quit"))
             {

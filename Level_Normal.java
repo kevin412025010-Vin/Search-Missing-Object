@@ -122,10 +122,15 @@ public class Level_Normal extends World {
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, 390);
+                addObject(new PanelPengaturan("level"), 45, 45);   // PAUSE
+                setPaintOrder(PanelPengaturan.class);              // PAUSE: panel selalu di atas
                 mulaiRonde();
             }
             return;
         }
+
+        if (PanelPengaturan.terbuka) return;                // PAUSE: game dijeda
+        waktuMulai += PanelPengaturan.ambilJeda();          // PAUSE: timer tidak ikut berjalan
 
         long lewat = System.currentTimeMillis() - waktuMulai;
 

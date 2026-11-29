@@ -267,10 +267,15 @@ public class Level_Hard extends World {
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, Y_PESAN);
+                addObject(new PanelPengaturan("level"), 45, 45);   // PAUSE
+                setPaintOrder(PanelPengaturan.class);              // PAUSE: panel selalu di atas
                 mulaiRonde();
             }
             return;
         }
+
+        if (PanelPengaturan.terbuka) return;                // PAUSE: game dijeda
+        waktuMulai += PanelPengaturan.ambilJeda();          // PAUSE: timer tidak ikut berjalan
 
         long lewat = System.currentTimeMillis() - waktuMulai;
 

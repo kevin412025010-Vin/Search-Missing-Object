@@ -10,6 +10,8 @@ public class MyWorld extends World
     public MyWorld()
     {    
         super(960, 540, 1);
+        
+        PanelPengaturan.terbuka = false;
 
         GreenfootImage bg = new GreenfootImage("Hutan.jpeg");
         bg.scale(960, 540);
@@ -24,8 +26,8 @@ public class MyWorld extends World
 
         int tengah = getWidth() / 2;
         
-        addObject(new Button("Start.png", "start"), tengah, 270);
-        addObject(new Button("Setting.png", "setting"), tengah, 360);
-        addObject(new Button("Quit.png", "quit"), tengah, 450);
+        addObject(new Button("ButtonStart.png", "start"), tengah, 270);
+        addObject(new Button("ButtonSetting.png", "setting"), tengah, 360);
+        addObject(new Button("ButtonQuit.png", "quit"), tengah, 450);
     }
 }
