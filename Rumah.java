@@ -1,20 +1,28 @@
 import greenfoot.*;
+import java.util.*;
 
 public class Rumah extends Actor
 {
+    private static final int DURASI_PINDAH_MS = 450;   // lama pemain memudar sebelum masuk level
+
     private String level;
     private int px, py;
     private boolean siap = false;
 
-    private int radiusKlik = 60;   // jarak karakter ke rumah agar bisa diklik
+    private int radiusKlik = 60;   // jarak karakter ke rumah agar otomatis masuk
 
     private final Teks petunjuk = new Teks("Terkunci!", 20);
     private long pesanSampai = 0;
 
+    private boolean sudahKeluar = false;   // pemain harus pernah menjauh dulu sebelum bisa masuk
+    private boolean berpindah = false;
+    private long mulaiPindah;
+    private Player pemain;
+
     public Rumah(String gambar, String level, int lebar)
     {
         this.level = level;
-        if (level.equals("hard")) radiusKlik = 100;   // lubang lebih besar, jarak klik dilebarkan
+        if (level.equals("hard")) radiusKlik = 100;   // lubang lebih besar, jarak dilebarkan
 
         GreenfootImage img = new GreenfootImage(gambar);
         img.scale(lebar, img.getHeight() * lebar / img.getWidth());
@@ -38,25 +46,50 @@ public class Rumah extends Actor
             getWorld().removeObject(petunjuk);
         }
 
-        if (Greenfoot.mouseClicked(this) && playerDekat() && !Map_Awal.tutorialAktif)
+        // sedang berpindah: pemain memudar lalu masuk level
+        if (berpindah)
         {
-            if (!terbuka())
+            long e = System.currentTimeMillis() - mulaiPindah;
+            if (e >= DURASI_PINDAH_MS)
             {
-                tampilkanPesan("Terkunci! Selesaikan Rumah " + (nomor() - 1) + " dulu");
+                masukLevel();
+                return;
             }
-            else if (level.equals("easy"))
-            {
-                Greenfoot.setWorld(new Level_Easy());
-            }
-            else if (level.equals("normal"))
-            {
-                Greenfoot.setWorld(new Level_Normal());
-            }
-            else if (level.equals("hard"))
-            {
-                Greenfoot.setWorld(new Level_Hard());
-            }
+            double p = e / (double) DURASI_PINDAH_MS;
+            pemain.getImage().setTransparency((int) (255 * (1 - p)));
+            return;
         }
+
+        if (Map_Awal.tutorialAktif || PanelPengaturan.terbuka) return;
+
+        boolean dekat = playerDekat();
+
+        // setelah kembali dari level, pemain muncul di depan pintu.
+        // Rumah baru aktif lagi setelah pemain berjalan menjauh sekali.
+        if (!dekat)
+        {
+            sudahKeluar = true;
+            return;
+        }
+
+        if (!terbuka())
+        {
+            tampilkanPesan("Terkunci! Selesaikan Rumah " + (nomor() - 1) + " dulu");
+        }
+        else if (sudahKeluar)
+        {
+            berpindah = true;
+            mulaiPindah = System.currentTimeMillis();
+            pemain = getObjectsInRange(radiusKlik, Player.class).get(0);
+            Map_Awal.tutorialAktif = true;   // karakter diam, rumah lain dan gerigi tidak aktif
+        }
+    }
+
+    private void masukLevel()
+    {
+        if (level.equals("easy"))        Greenfoot.setWorld(new Level_Easy());
+        else if (level.equals("normal")) Greenfoot.setWorld(new Level_Normal());
+        else                             Greenfoot.setWorld(new Level_Hard());
     }
 
     // easy = rumah 1, normal = rumah 2, hard = rumah 3
