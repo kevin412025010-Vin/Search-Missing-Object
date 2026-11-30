@@ -372,6 +372,7 @@ public class Level_Hard extends World {
 
     private void gameOver()
     {
+        LevelBase.dialogGagalTertunda = NOMOR_LEVEL;   // DIALOG GAGAL: dialog penyemangat di peta
         fase = Fase.SELESAI;
         teksPesan.setText("Game Over!  Skor: " + LevelBase.ambilSkorSaatIni() + "  (klik untuk kembali)");
         LevelBase.buangSkorLevel();   // skor level yang gagal dibuang

@@ -19,6 +19,7 @@ public abstract class LevelBase extends World {
     private static int skorLevel = 0;             // skor sementara level yang sedang dimainkan
     public static int levelSelesai = 0;
     public static int dialogSelesaiTertunda = 0;  // nomor level yang baru pertama kali selesai (0 = tidak ada)
+    public static int dialogGagalTertunda = 0;    // DIALOG GAGAL: nomor level yang gagal (0 = tidak ada)
 
     // ===== Papan skor terbaik (peringkat 1 sampai 3) =====
     public static final int JUMLAH_REKOR = 3;
@@ -109,13 +110,11 @@ public abstract class LevelBase extends World {
         skorLevel = 0;
     }
 
-    // Dipanggil saat Game Over: skor level yang gagal dibuang
     public static void buangSkorLevel()
     {
         skorLevel = 0;
     }
 
-    // Dipanggil saat Level Hard selesai: skor permainan ini masuk papan peringkat
     public static void catatSkorAkhir()
     {
         muatRekor();
@@ -130,7 +129,6 @@ public abstract class LevelBase extends World {
         simpanRekor();
     }
 
-    // Mengosongkan papan skor terbaik (dan file-nya)
     public static void hapusRekor()
     {
         muatRekor();
@@ -139,7 +137,6 @@ public abstract class LevelBase extends World {
         simpanRekor();
     }
 
-    // Daftar peringkat dari tertinggi ke terendah (maksimal 3 angka)
     public static List<Integer> ambilRekor()
     {
         muatRekor();
@@ -162,7 +159,7 @@ public abstract class LevelBase extends World {
         }
         catch (Exception e)
         {
-            // file belum ada atau rusak: mulai dari kosong
+            
         }
 
         Collections.sort(rekor, Collections.reverseOrder());
@@ -177,7 +174,7 @@ public abstract class LevelBase extends World {
         }
         catch (Exception e)
         {
-            // gagal menulis file: papan tetap jalan selama Greenfoot terbuka
+            
         }
     }
 
@@ -228,35 +225,33 @@ public abstract class LevelBase extends World {
         teksPesan.setText("Ingat kartunya!");
     }
 
-    // Dipanggil dari constructor level untuk menampilkan dialog sebelum permainan dimulai
     protected void tampilkanDialog(String[][] cerita, String fileNpc)
     {
         addObject(new NPC(fileNpc), NPC_X, NPC_Y);
         addObject(new Dialog(cerita), 480, 430);
-        setPaintOrder(Dialog.class, NPC.class);   // kotak dialog menimpa NPC
+        setPaintOrder(Dialog.class, NPC.class);  
     }
 
     public void act() 
     {
-        // tunggu dialog selesai dulu, baru permainan dimulai
         if (belumMulai)
         {
             if (getObjects(Dialog.class).isEmpty())
             {
-                removeObjects(getObjects(NPC.class));   // cadangan, NPC biasanya sudah hilang sendiri
+                removeObjects(getObjects(NPC.class));  
                 belumMulai = false;
                 addObject(teksInfo, 480, 30);
                 addObject(teksPesan, 480, (yKartu + yPilihan) / 2);
-                addObject(new PanelPengaturan("level"), 45, 45);   // PAUSE
-                setPaintOrder(PanelPengaturan.class);              // PAUSE: panel selalu di atas
+                addObject(new PanelPengaturan("level"), 45, 45);   
+                setPaintOrder(PanelPengaturan.class);             
                 mulaiRonde();
             }
             return;
         }
 
-        if (PanelPengaturan.terbuka) return;                // PAUSE: game dijeda
-        waktuMulai += PanelPengaturan.ambilJeda();          // PAUSE: timer tidak ikut berjalan
-
+        if (PanelPengaturan.terbuka) return;               
+        waktuMulai += PanelPengaturan.ambilJeda();    
+        
         long lewat = System.currentTimeMillis() - waktuMulai;
 
         if (fase == Fase.MENGINGAT) 
@@ -313,7 +308,7 @@ public abstract class LevelBase extends World {
 
     public void jawab(int idDipilih) 
     {
-        if (PanelPengaturan.terbuka) return;   // PAUSE: abaikan klik kartu saat dijeda
+        if (PanelPengaturan.terbuka) return;   
         if (fase != Fase.MENJAWAB) return;
 
         removeObjects(getObjects(PilihanKartu.class));
@@ -339,17 +334,18 @@ public abstract class LevelBase extends World {
     {
         if (nyawa <= 0) {
             gameOver = true;
+            dialogGagalTertunda = nomorLevel;   
             fase = Fase.SELESAI;
             teksPesan.setText("Game Over!  Skor: " + ambilSkorSaatIni() + "  (klik untuk kembali)");
-            buangSkorLevel();   // skor level yang gagal dibuang
+            buangSkorLevel();   
         } 
         else if (ronde >= jumlahRonde) 
         {
-            kunciSkorLevel();   // skor level masuk ke Skor Saat Ini
+            kunciSkorLevel();   
             if (nomorLevel > levelSelesai)
             {
                 levelSelesai = nomorLevel;
-                dialogSelesaiTertunda = nomorLevel;   // ucapan narator di peta, sekali per level
+                dialogSelesaiTertunda = nomorLevel;  
             }
             fase = Fase.SELESAI;
             teksPesan.setText(pesanSelesai() + "  (klik untuk kembali ke peta)");

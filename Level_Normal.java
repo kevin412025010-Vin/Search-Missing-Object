@@ -8,7 +8,7 @@ public class Level_Normal extends World {
     private static final int NOMOR_LEVEL = 2;
     private static final int TOTAL_KARTU = 45;
     private static final int JUMLAH_PASANG = 3;      // 3 gambar x 2 kartu = 6 kartu
-    private static final int JUMLAH_RONDE = 3;
+    private static final int JUMLAH_RONDE = 5;
     private static final int NYAWA_AWAL = 5;
     private static final int POIN_PASANGAN = 10;
     private static final int DETIK_INTIP = 4;        // lama semua kartu diperlihatkan di awal ronde
@@ -171,6 +171,7 @@ public class Level_Normal extends World {
                 kedua = null;
                 if (nyawa <= 0) 
                 {
+                    LevelBase.dialogGagalTertunda = NOMOR_LEVEL;   // DIALOG GAGAL: dialog penyemangat di peta
                     fase = Fase.SELESAI;
                     teksPesan.setText("Game Over!  Skor: " + LevelBase.ambilSkorSaatIni() + "  (klik untuk kembali)");
                     LevelBase.buangSkorLevel();   // skor level yang gagal dibuang

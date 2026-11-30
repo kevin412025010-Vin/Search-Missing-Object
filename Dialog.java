@@ -60,7 +60,32 @@ public class Dialog extends Actor
     {
         {"Narator", "Selamat! Kamu berhasil menaklukkan semua tantangan di Gua Kristal. Ingatanmu benar-benar luar biasa!"},
         {"Kamu",    "Akhirnya selesai juga! Tapi... di goa tadi pun aku tetap nggak boleh ngomong sama sekali, ya?"},
-        {"Narator", "Hehehe... anggap saja itu misteri gua. Skormu sudah tercatat di papan skor terbaik. Terima kasih sudah bermain!"}
+        {"Narator", "Hehehe... anggap saja itu misteri gua. Skormu sudah tercatat di papan skor terbaik. Terima kasih sudah bermain!"},
+        {"Kamu",    "Terus sekarang aku harus ngapain? Masa diam-dieman di sini terus?"},
+        {"Narator", "Oh iya, lupa! Tuh, portal biru di depanmu sudah aktif. Langsung masuk aja buat balik ke lobi!"},
+        {"Kamu",    "Bilang dong dari tadi, Oke bye byee......"}
+    };
+
+    // ===== DIALOG GAGAL LEVEL (muncul di peta setelah game over) =====
+    public static final String[][] GAGAL_EASY = 
+    {
+        {"Tuytuy",  "Hehehe, belum berhasil ya? Tenang saja, kartuku nggak ke mana-mana kok. Coba lagi!"},
+        {"Kamu",    "Aduh, tadi padahal aku sudah yakin banget. Mana lagi-lagi nggak bisa protes di dalam rumah!"},
+        {"Narator", "Tenang, belum terlambat. Tarik napas, lalu masuk lagi ke rumah Tuytuy dan coba sekali lagi!"}
+    };
+
+    public static final String[][] GAGAL_NORMAL = 
+    {
+        {"Kunkun",  "Hihihihi... pasangan kartuku memang licin, kan? Datang lagi kalau sudah siap!"},
+        {"Kamu",    "Ketawanya Kunkun masih terngiang-ngiang di kepalaku..."},
+        {"Narator", "Jangan patah semangat. Ingat posisi kartunya lebih teliti, lalu coba lagi!"}
+    };
+
+    public static final String[][] GAGAL_HARD = 
+    {
+        {"Gondrong", "GRRR... baru segitu kemampuanmu? Kembalilah kalau ingatanmu sudah lebih kuat!"},
+        {"Kamu",     "Dua tantangan sekaligus itu kejam banget... Tapi aku nggak bakal menyerah!"},
+        {"Narator",  "Nah, itu baru semangatnya! Masuk lagi ke goa dan buktikan ingatanmu."}
     };
 
     private static final int LEBAR = 860;
@@ -127,7 +152,6 @@ public class Dialog extends Actor
             alpha = (int) Math.min(255L, 255L * (sekarang - waktuMulai) / FADE_MS);
             hurufTampil = Math.min(totalHuruf, (int) ((sekarang - mulaiKetik) / MS_PER_HURUF));
 
-            // suara dialog berbunyi selama teks sedang mengetik
             if (hurufTampil < totalHuruf) Suara.mulaiBicara(fileKetik());
             else Suara.berhentiBicara();
 
@@ -139,7 +163,7 @@ public class Dialog extends Actor
             {
                 if (hurufTampil < totalHuruf)
                 {
-                    // kalimat masih mengetik: tampilkan seluruhnya
+                    // kalimat masih mengetik
                     mulaiKetik = sekarang - (long) totalHuruf * MS_PER_HURUF;
                     hurufTampil = totalHuruf;
                     hurufBerbunyi = totalHuruf;   
@@ -167,7 +191,6 @@ public class Dialog extends Actor
         }
     }
 
-    // dipanggil setelah dialog selesai memudar
     private void selesai()
     {
         Suara.berhentiBicara(); 
@@ -205,14 +228,6 @@ public class Dialog extends Actor
     private String fileKetik()
     {
         String pembicara = isiCerita[indeks][0];
-
-        // contoh suara berbeda per karakter (hapus tanda // kalau filenya sudah ada):
-        // if (pembicara.equals("Narator"))  return "ketik_narator.wav";
-        // if (pembicara.equals("Kamu"))     return "ketik_kamu.wav";
-        // if (pembicara.equals("Tuytuy"))   return "ketik_tuytuy.wav";
-        // if (pembicara.equals("Kunkun"))   return "ketik_kunkun.wav";
-        // if (pembicara.equals("Gondrong")) return "ketik_gondrong.wav";
-
         return "SoundDialog.wav";
     }
 
