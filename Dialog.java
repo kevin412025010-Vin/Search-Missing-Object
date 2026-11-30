@@ -228,7 +228,7 @@ public class Dialog extends Actor
     private String fileKetik()
     {
         String pembicara = isiCerita[indeks][0];
-        return "SoundDialog.wav";
+        return "SoundDialog.mp3";
     }
 
     private void gambar(int alpha, boolean kedip)

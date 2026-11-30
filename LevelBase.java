@@ -6,7 +6,7 @@ public abstract class LevelBase extends World {
 
     private enum Fase { MENGINGAT, MENJAWAB, FEEDBACK, SELESAI }
 
-    private static final int TOTAL_KARTU = 45;
+    private static final int TOTAL_KARTU = 20;
     private static final int AREA_KIRI = 80;      // batas kiri area penempatan kartu
     private static final int AREA_LEBAR = 800;    // lebar area, kartu dibagi rata di sini
     private static final int NYAWA_AWAL = 5;

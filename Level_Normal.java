@@ -6,7 +6,7 @@ public class Level_Normal extends World {
     private enum Fase { INTIP, MAIN, JEDA_SALAH, JEDA_BENAR, SELESAI }
 
     private static final int NOMOR_LEVEL = 2;
-    private static final int TOTAL_KARTU = 45;
+    private static final int TOTAL_KARTU = 20;
     private static final int JUMLAH_PASANG = 3;      // 3 gambar x 2 kartu = 6 kartu
     private static final int JUMLAH_RONDE = 5;
     private static final int NYAWA_AWAL = 5;

@@ -6,7 +6,7 @@ public class Level_Hard extends World {
     private enum Fase { INGAT, JAWAB, JEDA_JAWAB, INTIP, MAIN, JEDA_SALAH, JEDA_PASANG, SELESAI }
 
     private static final int NOMOR_LEVEL = 3;
-    private static final int TOTAL_KARTU = 45;
+    private static final int TOTAL_KARTU = 20;
 
     // Tahap 1: cari kartu yang hilang (seperti Easy)
     private static final int KARTU_A = 8;
